@@ -239,6 +239,10 @@
       background: #F4F4EE;
       box-shadow: 0 12px 32px rgba(20, 8, 4, 0.4);
       border: 3px solid rgba(246, 235, 221, 0.92);
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
     .avatar-stage .avatar {
       position: absolute;
@@ -251,6 +255,7 @@
       object-fit: cover;
       object-position: center;
       z-index: 1;
+      pointer-events: none;
       transition: opacity 0.6s ease;
     }
     .avatar-stage canvas {
@@ -260,9 +265,9 @@
       height: 100%;
       display: block;
       touch-action: none;
-      z-index: 0;
+      z-index: 2;
     }
-    .avatar-stage.is-ready .avatar { opacity: 0; pointer-events: none; }
+    .avatar-stage.is-ready .avatar { opacity: 0; }
     .avatar-stage.no-fade .avatar { transition: none; }
     @media (prefers-reduced-motion: reduce) {
       .avatar-stage canvas { display: none !important; }
