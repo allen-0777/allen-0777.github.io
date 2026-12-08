@@ -7,6 +7,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Inter:wght@800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" />
+  <script>try{if(!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))document.documentElement.classList.add("particles-on");}catch(e){}</script>
   <style>
     :root {
       --bg-lime: #d9ff39;
@@ -766,6 +767,29 @@
       }
     }
 
+
+    /* ================= HERO PARTICLES ================= */
+    #heroParticles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      pointer-events: none;
+      display: none;
+    }
+    .particles-on #heroParticles { display: block; }
+    /* keep the real h1 in place for layout, SEO and screen readers; the canvas draws it */
+    .particles-on .wordmark {
+      animation: none !important;
+      color: transparent;
+      transform: scaleX(1.04) translateY(0);
+    }
+    .particles-on .hero-ring-circle { animation: none; opacity: 0; }
+    @media (max-width: 800px) {
+      .particles-on .wordmark { transform: none; }
+    }
+
     /* ================= REDUCED MOTION ================= */
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -822,6 +846,7 @@
 
   <!-- ================= HERO BAND ================= -->
   <header class="band hero" id="top">
+  <canvas id="heroParticles" aria-hidden="true"></canvas>
     <div class="inner hero-inner">
       <a href="#contact" class="hero-ring-wrap" id="heroRing" aria-label="前往聯絡區塊">
         <svg class="hero-ring-svg" viewBox="0 0 630 630" aria-hidden="true">
@@ -1104,6 +1129,269 @@
       } catch (e) {
         document.documentElement.classList.remove('js-ready');
       }
+    })();
+  </script>
+
+  <script>
+    /* Hero particles: WOWSCLY word + rotating ring, vanilla Canvas 2D */
+    (function () {
+      var root = document.documentElement;
+      function fail() { root.classList.remove('particles-on'); }
+      if (!root.classList.contains('particles-on')) return;
+      try {
+        var hero = document.getElementById('top');
+        var wm = document.querySelector('.wordmark');
+        var ringEl = document.getElementById('heroRing');
+        var canvas = document.getElementById('heroParticles');
+        if (!hero || !wm || !ringEl || !canvas || !canvas.getContext) { fail(); return; }
+        var ctx = canvas.getContext('2d');
+        if (!ctx) { fail(); return; }
+
+        var INK = '#050505';
+        var W = 0, H = 0, dpr = 1, mobile = false;
+        var nL = 0, nR = 0;
+        var x, y, vx, vy, hx, hy, dl;            // letter particles
+        var rx, ry, rvx, rvy, rAng, rOff, rSize, rDl; // ring particles
+        var pointer = { x: -9999, y: -9999, on: false };
+        var time = 0, last = 0, raf = 0, visible = true, running = false, ready = false;
+        var R_POINTER = 120, FORCE = 16000;
+        var OMEGA = 9, ZETA = 0.62;
+
+        function rnd(a, b) { return a + Math.random() * (b - a); }
+
+        function sampleWord(hr) {
+          var cs = getComputedStyle(wm);
+          var fs = parseFloat(cs.fontSize);
+          var tm = cs.transform.match(/matrix\(([^,]+)/);
+          var sx = tm ? parseFloat(tm[1]) : 1;
+          var node = wm.firstChild;
+          var off = document.createElement('canvas');
+          off.width = Math.ceil(W); off.height = Math.ceil(H);
+          var o = off.getContext('2d', { willReadFrequently: true });
+          o.fillStyle = '#000';
+          o.textBaseline = 'alphabetic';
+          o.font = cs.fontWeight + ' ' + fs + 'px ' + cs.fontFamily;
+          var asc = o.measureText('W').fontBoundingBoxAscent || fs * 0.97;
+          var range = document.createRange();
+          var minX = 1e9, minY = 1e9, maxX = 0, maxY = 0;
+          var text = node.nodeValue;
+          for (var i = 0; i < text.length; i++) {
+            if (text[i] === ' ') continue;
+            range.setStart(node, i); range.setEnd(node, i + 1);
+            var r = range.getBoundingClientRect();
+            var lx = r.left - hr.left, base = r.top - hr.top + asc;
+            o.save(); o.translate(lx, base); o.scale(sx, 1); o.fillText(text[i], 0, 0); o.restore();
+            minX = Math.min(minX, lx); maxX = Math.max(maxX, r.right - hr.left);
+            minY = Math.min(minY, r.top - hr.top); maxY = Math.max(maxY, r.bottom - hr.top);
+          }
+          minX = Math.max(0, Math.floor(minX) - 4); minY = Math.max(0, Math.floor(minY) - 4);
+          maxX = Math.min(off.width, Math.ceil(maxX) + 4); maxY = Math.min(off.height, Math.ceil(maxY) + 4);
+          var bw = maxX - minX, bh = maxY - minY;
+          var img = o.getImageData(minX, minY, bw, bh).data;
+          var gap = Math.max(2.6, Math.min(4.6, fs / 44));
+          var maxN = mobile ? 1900 : 4600;
+          var pts;
+          for (var pass = 0; pass < 4; pass++) {
+            pts = [];
+            var rowH = gap * 0.866;
+            for (var row = 0, yy = rowH / 2; yy < bh; row++, yy += rowH) {
+              var xo = (row % 2) * gap / 2 + gap / 2;
+              for (var xx = xo; xx < bw; xx += gap) {
+                var a = img[((yy | 0) * bw + (xx | 0)) * 4 + 3];
+                if (a > 110) pts.push(minX + xx, minY + yy);
+              }
+            }
+            if (pts.length / 2 <= maxN) break;
+            gap *= Math.sqrt(pts.length / 2 / maxN) * 1.02;
+          }
+          return { pts: pts, gap: gap };
+        }
+
+        var dotR = 1.5;
+
+        function setup(first) {
+          var hr = hero.getBoundingClientRect();
+          W = hr.width; H = hr.height;
+          dpr = Math.min(window.devicePixelRatio || 1, 2);
+          canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+          mobile = W <= 800 || (window.matchMedia && matchMedia('(pointer: coarse)').matches && W <= 1100);
+          R_POINTER = mobile ? 85 : 120;
+          var s = sampleWord(hr);
+          dotR = s.gap * 0.6;
+          var n = s.pts.length / 2;
+          var keep = first || n !== nL;
+          if (keep) {
+            nL = n;
+            x = new Float32Array(n); y = new Float32Array(n); vx = new Float32Array(n); vy = new Float32Array(n);
+            hx = new Float32Array(n); hy = new Float32Array(n); dl = new Float32Array(n);
+          }
+          for (var i = 0; i < n; i++) {
+            hx[i] = s.pts[i * 2]; hy[i] = s.pts[i * 2 + 1];
+            if (first) {
+              x[i] = rnd(0, W); y[i] = rnd(0, H);
+              vx[i] = 0; vy[i] = 0;
+              dl[i] = (hx[i] / W) * 0.45 + rnd(0, 0.3);
+            } else { x[i] = hx[i]; y[i] = hy[i]; vx[i] = vy[i] = 0; dl[i] = 0; }
+          }
+          // ring
+          var nr = mobile ? 420 : 900;
+          if (first || nr !== nR) {
+            nR = nr;
+            rx = new Float32Array(nR); ry = new Float32Array(nR); rvx = new Float32Array(nR); rvy = new Float32Array(nR);
+            rAng = new Float32Array(nR); rOff = new Float32Array(nR); rSize = new Float32Array(nR); rDl = new Float32Array(nR);
+            var rr0 = ringEl.getBoundingClientRect();
+            for (var j = 0; j < nR; j++) {
+              rAng[j] = Math.random() * Math.PI * 2;
+              rOff[j] = rnd(-1.6, 1.6);
+              rSize[j] = rnd(0.8, 1.7);
+              rDl[j] = 0.1 + Math.random() * 0.5;
+              rx[j] = rr0.left - hr.left + rr0.width / 2; ry[j] = rr0.top - hr.top + rr0.height / 2;
+              if (!first) { rDl[j] = 0; }
+            }
+          }
+          ready = true;
+        }
+
+        function onMove(e) {
+          if (e.pointerType === 'touch') return;
+          pointer.x = e.clientX; pointer.y = e.clientY; pointer.on = true;
+        }
+        function onTouch(e) {
+          var t = e.touches && e.touches[0];
+          if (t) { pointer.x = t.clientX; pointer.y = t.clientY; pointer.on = true; }
+        }
+        function offPointer() { pointer.on = false; }
+
+        window.addEventListener('pointermove', onMove, { passive: true });
+        window.addEventListener('touchstart', onTouch, { passive: true });
+        window.addEventListener('touchmove', onTouch, { passive: true });
+        window.addEventListener('touchend', offPointer, { passive: true });
+        window.addEventListener('touchcancel', offPointer, { passive: true });
+        document.addEventListener('mouseleave', offPointer);
+        window.addEventListener('blur', offPointer);
+
+        var TWO_PI = Math.PI * 2;
+        var BUCKETS = 6;
+
+        function step(dt) {
+          var cr = canvas.getBoundingClientRect();
+          var px = pointer.x - cr.left, py = pointer.y - cr.top, on = pointer.on;
+          var rr = ringEl.getBoundingClientRect();
+          var cx = rr.left - cr.left + rr.width / 2, cy = rr.top - cr.top + rr.height / 2;
+          var radius = rr.width / 2 * (314.5 / 315);
+          var R = R_POINTER, R2 = R * R;
+          var w2 = OMEGA * OMEGA, damp = 2 * ZETA * OMEGA;
+
+          ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+          ctx.clearRect(0, 0, W, H);
+
+          // letters
+          ctx.fillStyle = INK;
+          ctx.beginPath();
+          for (var i = 0; i < nL; i++) {
+            var ax = 0, ay = 0;
+            if (time >= dl[i]) {
+              ax = w2 * (hx[i] - x[i]) - damp * vx[i];
+              ay = w2 * (hy[i] - y[i]) - damp * vy[i];
+            } else {
+              ax = -vx[i] * 2; ay = -vy[i] * 2;
+            }
+            if (on) {
+              var dx = x[i] - px, dy = y[i] - py, d2 = dx * dx + dy * dy;
+              if (d2 < R2) {
+                var d = Math.sqrt(d2) + 0.001, k = 1 - d / R;
+                var f = FORCE * k * k;
+                ax += dx / d * f; ay += dy / d * f;
+              }
+            }
+            vx[i] += ax * dt; vy[i] += ay * dt;
+            x[i] += vx[i] * dt; y[i] += vy[i] * dt;
+            ctx.moveTo(x[i] + dotR, y[i]);
+            ctx.arc(x[i], y[i], dotR, 0, TWO_PI);
+          }
+          ctx.fill();
+
+          // ring: comet arc rotating slowly
+          var head = time * 0.35;
+          var rbucket = [];
+          for (var b = 0; b < BUCKETS; b++) rbucket.push([]);
+          for (var j = 0; j < nR; j++) {
+            var ang = rAng[j] + head * 0.0 + time * 0.12;
+            var hxr = cx + Math.cos(ang) * (radius + rOff[j]);
+            var hyr = cy + Math.sin(ang) * (radius + rOff[j]);
+            var rax = 0, ray = 0;
+            if (time >= rDl[j]) {
+              rax = w2 * 0.6 * (hxr - rx[j]) - damp * 0.8 * rvx[j];
+              ray = w2 * 0.6 * (hyr - ry[j]) - damp * 0.8 * rvy[j];
+            } else { rax = -rvx[j] * 2; ray = -rvy[j] * 2; }
+            if (on) {
+              var ddx = rx[j] - px, ddy = ry[j] - py, dd2 = ddx * ddx + ddy * ddy;
+              if (dd2 < R2) {
+                var dd = Math.sqrt(dd2) + 0.001, kk = 1 - dd / R;
+                var ff = FORCE * 0.7 * kk * kk;
+                rax += ddx / dd * ff; ray += ddy / dd * ff;
+              }
+            }
+            rvx[j] += rax * dt; rvy[j] += ray * dt;
+            rx[j] += rvx[j] * dt; ry[j] += rvy[j] * dt;
+            // alpha: bright comet head with a long tail, dim base
+            var rel = ((head - ang) % TWO_PI + TWO_PI) % TWO_PI;
+            var tail = Math.max(0, 1 - rel / (Math.PI * 1.1));
+            var al = 0.4 + 0.6 * tail * tail;
+            var bi = Math.min(BUCKETS - 1, Math.max(0, ((al - 0.4) / 0.6 * BUCKETS) | 0));
+            rbucket[bi].push(j);
+          }
+          for (var bk = 0; bk < BUCKETS; bk++) {
+            var arr = rbucket[bk]; if (!arr.length) continue;
+            ctx.globalAlpha = 0.4 + (bk + 0.5) / BUCKETS * 0.6;
+            ctx.beginPath();
+            for (var q = 0; q < arr.length; q++) {
+              var jj = arr[q], sz = rSize[jj] * (mobile ? 0.9 : 1);
+              ctx.moveTo(rx[jj] + sz, ry[jj]);
+              ctx.arc(rx[jj], ry[jj], sz, 0, TWO_PI);
+            }
+            ctx.fill();
+          }
+          ctx.globalAlpha = 1;
+        }
+
+        function frame(t) {
+          raf = requestAnimationFrame(frame);
+          var dt = Math.min((t - last) / 1000, 1 / 30);
+          last = t;
+          if (dt <= 0) return;
+          time += dt;
+          step(dt);
+        }
+
+        function start() {
+          if (running || !ready || !visible || document.hidden) return;
+          running = true; last = performance.now();
+          raf = requestAnimationFrame(frame);
+        }
+        function stop() { running = false; cancelAnimationFrame(raf); }
+
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver(function (es) {
+            visible = es[0].isIntersecting;
+            if (visible) start(); else stop();
+          }, { threshold: 0 }).observe(hero);
+        }
+        document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+
+        var rt = 0;
+        window.addEventListener('resize', function () {
+          clearTimeout(rt);
+          rt = setTimeout(function () { stop(); setup(false); step(0.0001); start(); }, 180);
+        });
+
+        var fontReady = (document.fonts && document.fonts.load)
+          ? Promise.race([document.fonts.load('800 100px Inter', 'WOWSCLY'), new Promise(function (r) { setTimeout(r, 2500); })])
+          : Promise.resolve();
+        fontReady.then(function () {
+          try { setup(true); start(); } catch (e) { stop(); fail(); }
+        }, fail);
+      } catch (e) { fail(); }
     })();
   </script>
 </body>
