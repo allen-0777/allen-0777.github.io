@@ -1,18 +1,1110 @@
-<!doctype html>
-<html lang="zh-Hant">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/wowscly/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Allen Chan｜WOWSCLY · AI 工具 × 自動化</title>
-    <meta name="description" content="Allen Chan — 用簡單方式分享 AI 工具、Claude Code、自動化與實戰案例。每週更新，全華語圈適用。" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/wowscly/assets/index-Dids_7nq.js"></script>
-    <link rel="stylesheet" crossorigin href="/wowscly/assets/index-DcJsucyT.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WOWSCLY — 把 AI 工具變成真的能用的工作流</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Inter:wght@800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-lime: #d9ff39;
+      --bg-white: #ffffff;
+      --bg-black: #030003;
+      --ink-dark: #050505;
+      --ink-light: #ffffff;
+      --stroke-grey: #777777;
+      --stroke-arrow: #888888;
+      --img-grey: #f1f1f1;
+      --img-black: #000000;
+      --post-art: #e6e6e6;
+      --post-rect: #dddddd;
+      --gh-header: #161616;
+      --gh-text: #eeeeee;
+      --gh-list: #171717;
+      --gh-file: #bbbbbb;
+      --gh-divider: #252525;
+      --gh-tab: #2a2a2a;
+      --gh-muted: #444444;
+      --font-sans: 'Arimo', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Inter', 'Arimo', sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-black);
+    }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-dark);
+      background-color: var(--bg-white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .band {
+      width: 100%;
+      padding-left: 50px;
+      padding-right: 50px;
+    }
+
+    .inner {
+      max-width: 1340px;
+      margin: 0 auto;
+      position: relative;
+    }
+
+    /* ================= HERO ================= */
+    .hero {
+      background-color: var(--bg-lime);
+      height: 770px;
+      padding-top: 48px;
+      padding-bottom: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-inner {
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+    }
+
+    .hero-ring-wrap {
+      position: absolute;
+      top: 2px; /* 50px from band top minus 48px band padding */
+      right: 20px; /* 70px from right edge minus 50px band padding */
+      width: 630px;
+      height: 630px;
+      z-index: 1;
+      display: block;
+      will-change: transform;
+    }
+
+    .hero-ring-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .hero-ring-circle {
+      fill: none;
+      stroke: var(--stroke-grey);
+      stroke-width: 1;
+      stroke-dasharray: 1979.2;
+      stroke-dashoffset: 1979.2;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      animation: drawRing 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .wordmark-mask {
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(72px, 13.54vw, 195px);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      color: var(--ink-dark);
+      display: inline-block;
+      transform-origin: left center;
+      transform: scaleX(1.04) translateY(105%);
+      animation: uncoverWordmark 650ms cubic-bezier(0.16, 1, 0.3, 1) 0ms forwards;
+    }
+
+    .hero-pitch {
+      margin-top: 12px;
+      max-width: 1100px;
+      font-size: clamp(32px, 4.44vw, 64px);
+      line-height: 1.12;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      color: var(--ink-dark);
+    }
+
+    .pitch-line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .pitch-line {
+      display: block;
+      transform: translateY(105%);
+      animation: uncoverLine 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .pitch-line.line-1 {
+      animation-delay: 250ms;
+    }
+
+    .pitch-line.line-2 {
+      animation-delay: 340ms;
+    }
+
+    .scroll-prompt {
+      position: relative;
+      z-index: 2;
+      display: inline-flex;
+      align-items: center;
+      gap: 20px;
+      align-self: flex-start;
+      opacity: 0;
+      animation: fadeInSimple 300ms ease-out 700ms forwards;
+    }
+
+    .scroll-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 60px;
+      line-height: 66px;
+      font-weight: 400;
+      color: var(--ink-dark);
+      border: 1px solid var(--stroke-grey);
+      border-radius: 40px;
+      padding: 4px 20px;
+      transition: border-color 180ms ease;
+    }
+
+    .scroll-arrow-box {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--stroke-arrow);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink-dark);
+      transition: border-color 180ms ease;
+    }
+
+    .scroll-arrow-box svg {
+      width: 20px;
+      height: 20px;
+      transition: transform 180ms ease;
+    }
+
+    .scroll-prompt:hover .scroll-pill,
+    .scroll-prompt:focus-visible .scroll-pill,
+    .scroll-prompt:hover .scroll-arrow-box,
+    .scroll-prompt:focus-visible .scroll-arrow-box {
+      border-color: var(--ink-dark);
+    }
+
+    .scroll-prompt:hover .scroll-arrow-box svg,
+    .scroll-prompt:focus-visible .scroll-arrow-box svg {
+      transform: translateY(4px);
+    }
+
+    /* ================= SECTION HEADINGS ================= */
+    .section-heading-mask {
+      overflow: hidden;
+      margin-bottom: 52px;
+    }
+
+    .section-heading {
+      font-size: 66px;
+      line-height: 72px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: var(--ink-dark);
+    }
+
+    /* ================= FEATURED PROJECTS ================= */
+    .projects {
+      background-color: var(--bg-white);
+      padding-top: 118px;
+      padding-bottom: 120px;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: 22px;
+      row-gap: 52px;
+    }
+
+    .project-card {
+      height: 580px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--stroke-grey);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-media {
+      height: 330px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .project-media-inner {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transition: transform 250ms ease-out;
+      will-change: transform;
+    }
+
+    .project-card:hover .project-media-inner {
+      transform: scale(1.03);
+    }
+
+    .project-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 18px;
+      line-height: 22px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .card-desc {
+      margin-top: 6px;
+      font-size: 18px;
+      line-height: 26px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    /* --- Featured project: three2blender 楓葉季 --- */
+    .projects-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .project-card--featured {
+      height: auto;
+    }
+
+    .project-card--featured .project-media {
+      height: 480px;
+      background-color: #1a0f0a;
+    }
+
+    .project-shot {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+    }
+
+    .project-links {
+      margin-top: auto;
+      padding-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    a.post-card {
+      color: inherit;
+    }
+
+    a.post-card:hover,
+    a.post-card:focus-visible {
+      border-color: var(--ink-dark);
+    }
+
+    a.post-card:focus-visible {
+      outline: 2px solid var(--ink-dark);
+      outline-offset: 3px;
+    }
+
+    .contact-email {
+      overflow-wrap: break-word;
+    }
+
+    /* --- Pills --- */
+    .projects-cta-wrap {
+      margin-top: 70px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 400;
+      padding: 14px 24px;
+      border-radius: 30px;
+      border: 1px solid var(--stroke-grey);
+      background-color: transparent;
+      cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .pill-btn svg {
+      width: 16px;
+      height: 16px;
+      transition: transform 200ms ease;
+    }
+
+    .pill-btn:hover svg,
+    .pill-btn:focus-visible svg {
+      transform: translateX(4px);
+    }
+
+    .pill-btn--light {
+      color: var(--ink-dark);
+    }
+
+    .pill-btn--light:hover,
+    .pill-btn--light:focus-visible {
+      background-color: var(--ink-dark);
+      border-color: var(--ink-dark);
+      color: var(--ink-light);
+    }
+
+    .pill-btn--dark {
+      color: var(--ink-light);
+    }
+
+    .pill-btn--dark:hover,
+    .pill-btn--dark:focus-visible {
+      background-color: var(--ink-light);
+      border-color: var(--ink-light);
+      color: var(--bg-black);
+    }
+
+    /* ================= LATEST POSTS ================= */
+    .posts {
+      background-color: var(--bg-white);
+      padding-top: 120px;
+      padding-bottom: 120px;
+    }
+
+    .posts-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .post-card {
+      height: 810px;
+      background-color: var(--bg-white);
+      border: 1px solid var(--stroke-grey);
+      border-radius: 22px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-art {
+      height: 490px;
+      width: 100%;
+      background-color: var(--bg-white);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .post-art svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .post-body {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .post-title {
+      font-size: 18px;
+      line-height: 27px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    .post-excerpt {
+      margin-top: 6px;
+      font-size: 18px;
+      line-height: 25px;
+      font-weight: 400;
+      color: var(--ink-dark);
+    }
+
+    /* ================= CONTACT ================= */
+    .contact {
+      background-color: var(--bg-black);
+      color: var(--ink-light);
+      padding-top: 105px;
+      padding-bottom: 24px;
+    }
+
+    .contact-headline {
+      font-size: 50px;
+      line-height: 52px;
+      font-weight: 400;
+      letter-spacing: -2px;
+      color: var(--ink-light);
+    }
+
+    .contact-line-mask {
+      display: block;
+      overflow: hidden;
+    }
+
+    .contact-actions {
+      margin-top: 35px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .contact-para {
+      margin-top: 30px;
+      max-width: 600px;
+      font-size: 20px;
+      line-height: 28px;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    .contact-email-wrap {
+      margin-top: 105px;
+    }
+
+    .contact-email {
+      display: inline-block;
+      font-size: clamp(36px, 6.25vw, 90px);
+      line-height: 1.15;
+      font-weight: 400;
+      letter-spacing: -3px;
+      color: var(--ink-light);
+      position: relative;
+      transition: letter-spacing 800ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .contact-email::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--ink-light);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms ease-out;
+    }
+
+    .contact-email:hover::after,
+    .contact-email:focus-visible::after {
+      transform: scaleX(1);
+    }
+
+    .footer {
+      margin-top: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      line-height: 20px;
+      font-weight: 400;
+      color: var(--ink-light);
+    }
+
+    /* ================= SCROLL REVEAL STATES ================= */
+    .js-ready .reveal-heading {
+      transform: translateY(105%);
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .js-ready .reveal-heading.is-visible {
+      transform: translateY(0);
+    }
+
+    .js-ready .reveal-project {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 500ms ease-out, transform 500ms ease-out;
+    }
+
+    .js-ready .reveal-project.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .js-ready .reveal-posts-row {
+      opacity: 0;
+      transition: opacity 600ms ease-out;
+    }
+
+    .js-ready .reveal-posts-row.is-visible {
+      opacity: 1;
+    }
+
+    .js-ready .reveal-contact-line {
+      display: block;
+      transform: translateY(105%);
+      transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .js-ready .reveal-contact-line.is-visible {
+      transform: translateY(0);
+    }
+
+    .js-ready .reveal-email {
+      letter-spacing: 0.01em;
+    }
+
+    .js-ready .reveal-email.is-visible {
+      letter-spacing: -3px;
+    }
+
+    /* ================= KEYFRAMES ================= */
+    @keyframes uncoverWordmark {
+      to { transform: scaleX(1.04) translateY(0); }
+    }
+
+    @keyframes uncoverWordmarkMobile {
+      to { transform: translateY(0); }
+    }
+
+    @keyframes uncoverLine {
+      to { transform: translateY(0); }
+    }
+
+    @keyframes drawRing {
+      to { stroke-dashoffset: 0; }
+    }
+
+    @keyframes fadeInSimple {
+      to { opacity: 1; }
+    }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1100px) {
+      .hero-ring-wrap {
+        width: 480px;
+        height: 480px;
+      }
+    }
+
+    @media (max-width: 800px) {
+      .band {
+        padding-left: 22px;
+        padding-right: 22px;
+      }
+
+      .hero {
+        height: 620px;
+        padding-top: 32px;
+        padding-bottom: 24px;
+      }
+
+      .wordmark {
+        font-size: min(64px, calc((100vw - 48px) / 5.6));
+        letter-spacing: -0.06em;
+        transform: translateY(105%);
+        animation-name: uncoverWordmarkMobile;
+      }
+
+      .hero-pitch {
+        font-size: 34px;
+        line-height: 1.2;
+        letter-spacing: -0.8px;
+      }
+
+      .hero-ring-wrap {
+        width: 300px;
+        height: 300px;
+        top: auto;
+        bottom: 40px;
+        right: -20px;
+      }
+
+      .scroll-pill {
+        font-size: 32px;
+        line-height: 38px;
+        padding: 4px 16px;
+      }
+
+      .scroll-arrow-box {
+        width: 40px;
+        height: 40px;
+      }
+
+      .section-heading {
+        font-size: 40px;
+        line-height: 46px;
+        letter-spacing: -1px;
+      }
+
+      .section-heading-mask {
+        margin-bottom: 32px;
+      }
+
+      .projects {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .projects-grid {
+        grid-template-columns: 1fr;
+        row-gap: 28px;
+      }
+
+      .project-card {
+        height: 470px;
+      }
+
+      .project-card--featured {
+        height: auto;
+      }
+
+      .project-media {
+        height: 260px;
+      }
+
+      .project-card--featured .project-media {
+        height: 220px;
+      }
+
+      .contact-email {
+        font-size: min(36px, calc((100vw - 48px) / 9.6));
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+
+      .posts {
+        padding-top: 80px;
+        padding-bottom: 80px;
+      }
+
+      .posts-row {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .post-card {
+        height: 640px;
+      }
+
+      .post-art {
+        height: 350px;
+      }
+
+      .contact {
+        padding-top: 80px;
+      }
+
+      .contact-headline {
+        font-size: 36px;
+        line-height: 42px;
+        letter-spacing: -1px;
+      }
+
+      .contact-para {
+        font-size: 17px;
+        line-height: 25px;
+      }
+
+      .contact-email-wrap {
+        margin-top: 64px;
+      }
+
+      .contact-email {
+        font-size: min(36px, calc((100vw - 48px) / 9.6));
+        letter-spacing: -0.03em;
+        white-space: nowrap;
+      }
+
+      .js-ready .reveal-email.is-visible {
+        letter-spacing: -0.03em;
+      }
+
+      .footer {
+        margin-top: 96px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+    }
+
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .wordmark,
+      .pitch-line,
+      .scroll-prompt,
+      .hero-ring-circle {
+        animation: none !important;
+        opacity: 1 !important;
+      }
+
+      .wordmark {
+        transform: scaleX(1.04) translateY(0) !important;
+      }
+
+      @media (max-width: 800px) {
+        .wordmark {
+          transform: translateY(0) !important;
+        }
+      }
+
+      .pitch-line {
+        transform: translateY(0) !important;
+      }
+
+      .hero-ring-circle {
+        stroke-dashoffset: 0 !important;
+      }
+
+      .js-ready .reveal-heading,
+      .js-ready .reveal-project,
+      .js-ready .reveal-posts-row,
+      .js-ready .reveal-contact-line {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+
+      .js-ready .reveal-email {
+        letter-spacing: -3px !important;
+        transition: none !important;
+      }
+
+      .project-card:hover .project-media-inner {
+        transform: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HERO BAND ================= -->
+  <header class="band hero" id="top">
+    <div class="inner hero-inner">
+      <a href="#contact" class="hero-ring-wrap" id="heroRing" aria-label="前往聯絡區塊">
+        <svg class="hero-ring-svg" viewBox="0 0 630 630" aria-hidden="true">
+          <circle class="hero-ring-circle" cx="315" cy="315" r="314.5" />
+        </svg>
+      </a>
+
+      <div class="hero-top">
+        <div class="wordmark-mask">
+          <h1 class="wordmark">WOWSCLY</h1>
+        </div>
+        <p class="hero-pitch">
+          <span class="pitch-line-mask"><span class="pitch-line line-1">把 AI 工具變成</span></span>
+          <span class="pitch-line-mask"><span class="pitch-line line-2">真的能用的工作流。</span></span>
+        </p>
+      </div>
+
+      <a href="#projects" class="scroll-prompt" aria-label="往下瀏覽精選專案">
+        <span class="scroll-pill">SCROLL</span>
+        <span class="scroll-arrow-box" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="12" y1="5" x2="12" y2="19" />
+            <polyline points="6 13 12 19 18 13" />
+          </svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= FEATURED PROJECTS BAND ================= -->
+    <section class="band projects" id="projects" aria-labelledby="projects-heading">
+      <div class="inner">
+        <div class="section-heading-mask">
+          <h2 class="section-heading reveal-heading" id="projects-heading">精選專案</h2>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card project-card--featured reveal-project">
+            <div class="project-media">
+              <div class="project-media-inner">
+                <a href="https://three2blender.roamerhost.com" target="_blank" rel="noopener noreferrer">
+                  <img class="project-shot" src="/wowscly/assets/three2blender-scene.png" width="1280" height="800" alt="楓葉季網站畫面：秋天的楓林、飄落的發光楓葉，以及「留下你的楓葉」按鈕" />
+                </a>
+              </div>
+            </div>
+            <div class="project-body">
+              <h3 class="card-title">three2blender（楓葉季）</h3>
+              <p class="card-desc">用 three.js 搭的楓葉季場景，模型在 Blender 製作。陽光是即時的 DirectionalLight，搭配 PCF 陰影；樹下的 AO 是依樹的位置預先算進貼圖，不是在 Blender 裡烘焙的。場景先畫進線性 HDR，再套上景深、lens glow 和光柱，最後用 ACES Filmic tone mapping 輸出。訪客留下的願望會化成發光的楓葉，飄在楓林裡。</p>
+              <div class="project-links">
+                <a href="https://three2blender.roamerhost.com" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--light">
+                  <span>開啟網站</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+                <a href="https://github.com/allen-0777/three2blender" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--light">
+                  <span>GitHub 原始碼</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12" />
+                    <polyline points="13 6 19 12 13 18" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-cta-wrap">
+          <a href="https://github.com/allen-0777" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--light">
+            <span>查看全部 GitHub 專案</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= LATEST POSTS BAND ================= -->
+    <section class="band posts" id="posts" aria-labelledby="posts-heading">
+      <div class="inner">
+        <div class="section-heading-mask">
+          <h2 class="section-heading reveal-heading" id="posts-heading">最新文章與動態</h2>
+        </div>
+
+        <div class="posts-row reveal-posts-row">
+          <a class="post-card" href="https://www.threads.com/@wowscly/post/DgojzJlmGrV" target="_blank" rel="noopener noreferrer">
+            <div class="post-art" aria-hidden="true">
+              <svg viewBox="0 0 432 490" preserveAspectRatio="xMidYMid slice">
+                <path d="M 180 -10 L 118 265 Q 112 292 140 292 L 450 292" fill="none" stroke="#e6e6e6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                <g stroke="#e6e6e6" stroke-width="10" stroke-linecap="round">
+                  <line x1="286" y1="168" x2="286" y2="212" />
+                  <line x1="264" y1="190" x2="308" y2="190" />
+                </g>
+                <g stroke="#e6e6e6" stroke-width="14" stroke-linecap="round">
+                  <line x1="42" y1="418" x2="42" y2="518" />
+                  <line x1="-8" y1="468" x2="92" y2="468" />
+                </g>
+              </svg>
+            </div>
+            <div class="post-body">
+              <h3 class="post-title">Claude 接上 Google Colab</h3>
+              <p class="post-excerpt">讓 Claude 透過 Colab 用雲端 GPU 跑程式，一般電腦跑不動的工作也能交給 AI。</p>
+            </div>
+          </a>
+
+          <a class="post-card" href="https://www.threads.com/@wowscly/post/DgmxjjqGJSX" target="_blank" rel="noopener noreferrer">
+            <div class="post-art" aria-hidden="true">
+              <svg viewBox="0 0 432 490" preserveAspectRatio="xMidYMid slice">
+                <path d="M 180 -10 L 118 265 Q 112 292 140 292 L 450 292" fill="none" stroke="#e6e6e6" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+                <g stroke="#e6e6e6" stroke-width="10" stroke-linecap="round">
+                  <line x1="286" y1="168" x2="286" y2="212" />
+                  <line x1="264" y1="190" x2="308" y2="190" />
+                </g>
+                <g stroke="#e6e6e6" stroke-width="14" stroke-linecap="round">
+                  <line x1="42" y1="418" x2="42" y2="518" />
+                  <line x1="-8" y1="468" x2="92" y2="468" />
+                </g>
+              </svg>
+            </div>
+            <div class="post-body">
+              <h3 class="post-title">ChatGPT dots 加 Box by Simular</h3>
+              <p class="post-excerpt">讓 ChatGPT、Claude、Gemini、Codex 共用同一台雲端電腦，檔案、裝好的工具和已登入的瀏覽器都會留著。</p>
+            </div>
+          </a>
+
+          <a class="post-card" href="https://www.threads.com/@wowscly/post/DgmWCKFGDpC" target="_blank" rel="noopener noreferrer">
+            <div class="post-art" aria-hidden="true">
+              <svg viewBox="0 0 432 490" preserveAspectRatio="xMidYMid slice">
+                <rect x="64" y="42" width="290" height="180" rx="20" fill="#dddddd" />
+                <rect x="18" y="256" width="290" height="180" rx="20" fill="#dddddd" />
+                <rect x="170" y="152" width="290" height="180" rx="20" fill="#dddddd" />
+              </svg>
+            </div>
+            <div class="post-body">
+              <h3 class="post-title">Google 推出 Search 個人檔案</h3>
+              <p class="post-excerpt">把 YouTube、IG、X、TikTok 和網站收成一個可以分享的頁面，最多可以釘選 8 則代表貼文，再加上 8 個連結。</p>
+            </div>
+          </a>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT BAND ================= -->
+    <section class="band contact" id="contact" aria-labelledby="contact-heading">
+      <div class="inner">
+        <h2 class="contact-headline" id="contact-heading">
+          <span class="contact-line-mask"><span class="reveal-contact-line" data-delay="0">在這裡找到</span></span>
+          <span class="contact-line-mask"><span class="reveal-contact-line" data-delay="120">WOWSCLY</span></span>
+        </h2>
+
+        <div class="contact-actions">
+          <a href="mailto:wowscly@gmail.com" class="pill-btn pill-btn--dark">
+            <span>聯絡我</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/wowscly/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--dark">
+            <span>IG</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+          <a href="https://www.threads.com/@wowscly" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--dark">
+            <span>Threads</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+          <a href="https://www.tiktok.com/@wowscly" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--dark">
+            <span>TikTok</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+          <a href="https://github.com/allen-0777" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--dark">
+            <span>GitHub allen-0777</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12" />
+              <polyline points="13 6 19 12 13 18" />
+            </svg>
+          </a>
+        </div>
+
+        <p class="contact-para">
+          持續在 Threads、IG 與 TikTok 分享實戰工具與開源專案。
+        </p>
+
+        <div class="contact-email-wrap">
+          <a href="mailto:wowscly@gmail.com" class="contact-email reveal-email">wowscly@gmail.com</a>
+        </div>
+
+        <footer class="footer">
+          <span>WOWSCLY © 2026</span>
+          <span>台灣台中</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+
+        document.documentElement.classList.add('js-ready');
+
+        // 1. Hero ring scroll parallax (drifts upward at ~80% of scroll speed)
+        var heroRing = document.getElementById('heroRing');
+        var heroSection = document.getElementById('top');
+        if (heroRing && heroSection) {
+          var ticking = false;
+          var updateParallax = function () {
+            var scrollY = window.scrollY || window.pageYOffset || 0;
+            var heroH = heroSection.offsetHeight || 770;
+            if (scrollY <= heroH + 100) {
+              // Moving down by 20% of scrollY makes it drift upward at 80% of page speed
+              heroRing.style.transform = 'translate3d(0, ' + (scrollY * 0.2).toFixed(1) + 'px, 0)';
+            }
+            ticking = false;
+          };
+          window.addEventListener('scroll', function () {
+            if (!ticking) {
+              window.requestAnimationFrame(updateParallax);
+              ticking = true;
+            }
+          }, { passive: true });
+        }
+
+        // 2. Scroll reveals via IntersectionObserver
+        if ('IntersectionObserver' in window) {
+          var revealObserver = new IntersectionObserver(function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var el = entry.target;
+
+              if (el.classList.contains('projects-grid')) {
+                var cards = el.querySelectorAll('.reveal-project');
+                cards.forEach(function (card, idx) {
+                  card.style.transitionDelay = (idx * 80) + 'ms';
+                  card.classList.add('is-visible');
+                });
+                obs.unobserve(el);
+                return;
+              }
+
+              if (el.classList.contains('contact-headline')) {
+                var lines = el.querySelectorAll('.reveal-contact-line');
+                lines.forEach(function (line) {
+                  var d = line.getAttribute('data-delay') || '0';
+                  line.style.transitionDelay = d + 'ms';
+                  line.classList.add('is-visible');
+                });
+                obs.unobserve(el);
+                return;
+              }
+
+              el.classList.add('is-visible');
+              obs.unobserve(el);
+            });
+          }, { threshold: 0.12 });
+
+          document.querySelectorAll('.reveal-heading, .projects-grid, .reveal-posts-row, .contact-headline, .reveal-email').forEach(function (el) {
+            revealObserver.observe(el);
+          });
+        } else {
+          // Fallback: reveal all immediately
+          document.documentElement.classList.remove('js-ready');
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-ready');
+      }
+    })();
+  </script>
+</body>
 </html>
