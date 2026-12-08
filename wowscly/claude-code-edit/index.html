@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WOWSCLY 免費資源｜用 Claude Code 剪影片：skill 和設定</title>
+  <meta name="description" content="留言 WOW 拿到的 skill 和設定都在這。照影片的七個步驟，用 Claude Code 剪出你的短影音，免費下載。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;700&family=Inter:wght@800&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-lime: #d9ff39;
+      --bg-white: #ffffff;
+      --bg-black: #030003;
+      --ink-dark: #050505;
+      --ink-light: #ffffff;
+      --stroke-grey: #777777;
+      --stroke-arrow: #888888;
+      --main: #1FB5C9;
+      --code-bg: #161616;
+      --code-text: #eeeeee;
+      --font-sans: 'Arimo', 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-display: 'Inter', 'Arimo', sans-serif;
+      --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; background-color: var(--bg-black); }
+
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink-dark);
+      background-color: var(--bg-white);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .band { width: 100%; padding-left: 50px; padding-right: 50px; }
+    .inner { max-width: 1340px; margin: 0 auto; position: relative; }
+
+    /* ================= TOP BAR ================= */
+    .topbar {
+      position: relative;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 28px;
+      font-size: 16px;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border: 1px solid var(--stroke-grey);
+      border-radius: 30px;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .back-link svg { width: 16px; height: 16px; transition: transform 200ms ease; }
+    .back-link:hover, .back-link:focus-visible { background-color: var(--ink-dark); border-color: var(--ink-dark); color: var(--ink-light); }
+    .back-link:hover svg, .back-link:focus-visible svg { transform: translateX(-4px); }
+
+    .topbar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16px;
+    }
+
+    .dot { width: 10px; height: 10px; border-radius: 50%; background-color: var(--main); display: inline-block; }
+
+    /* ================= HERO ================= */
+    .hero {
+      background-color: var(--bg-lime);
+      min-height: 770px;
+      padding-bottom: 56px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .hero-ring-wrap {
+      position: absolute;
+      top: 90px;
+      right: 20px;
+      width: 630px;
+      height: 630px;
+      z-index: 1;
+      display: block;
+    }
+
+    .hero-ring-svg { width: 100%; height: 100%; display: block; overflow: visible; }
+
+    .hero-ring-circle {
+      fill: none;
+      stroke: var(--stroke-grey);
+      stroke-width: 1;
+      stroke-dasharray: 1979.2;
+      stroke-dashoffset: 1979.2;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      animation: drawRing 900ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+    }
+
+    .hero-ring-accent {
+      fill: none;
+      stroke: var(--main);
+      stroke-width: 6;
+      stroke-linecap: round;
+      stroke-dasharray: 260 1720;
+      stroke-dashoffset: 1980;
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+      animation: drawRing 1400ms cubic-bezier(0.22, 1, 0.36, 1) 500ms forwards;
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-top: 60px;
+    }
+
+    .hero > .inner { width: 100%; }
+    .wordmark-mask { overflow: hidden; width: 100%; padding-right: 0.08em; }
+
+    .wordmark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(64px, 11vw, 160px);
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      color: var(--ink-dark);
+      display: inline-block;
+      transform-origin: left center;
+      transform: scaleX(1.04) translateY(105%);
+      animation: uncoverWordmark 650ms cubic-bezier(0.16, 1, 0.3, 1) 0ms forwards;
+    }
+
+    .hero-pitch {
+      margin-top: 20px;
+      max-width: 1100px;
+      font-size: clamp(34px, 4.6vw, 66px);
+      line-height: 1.14;
+      font-weight: 400;
+      letter-spacing: -1.5px;
+      color: var(--ink-dark);
+    }
+
+    .pitch-line-mask { display: block; overflow: hidden; }
+    .pitch-line { display: block; transform: translateY(105%); animation: uncoverLine 500ms cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .pitch-line.line-1 { animation-delay: 250ms; }
+    .pitch-line.line-2 { animation-delay: 340ms; }
+
+    .hero-sub {
+      margin-top: 22px;
+      max-width: 720px;
+      font-size: 20px;
+      line-height: 30px;
+      opacity: 0;
+      animation: fadeInSimple 300ms ease-out 700ms forwards;
+    }
+
+    .hero-actions {
+      margin-top: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+      opacity: 0;
+      animation: fadeInSimple 300ms ease-out 800ms forwards;
+    }
+
+    .download-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 22px;
+      line-height: 26px;
+      padding: 20px 34px;
+      border-radius: 44px;
+      background-color: var(--ink-dark);
+      color: var(--ink-light);
+      border: 1px solid var(--ink-dark);
+      transition: background-color 200ms ease, color 200ms ease;
+    }
+
+    .download-btn svg { width: 22px; height: 22px; transition: transform 200ms ease; }
+    .download-btn:hover, .download-btn:focus-visible { background-color: var(--main); border-color: var(--main); color: var(--ink-dark); }
+    .download-btn:hover svg, .download-btn:focus-visible svg { transform: translateY(4px); }
+
+    .free-note { font-size: 18px; line-height: 26px; display: inline-flex; align-items: center; gap: 10px; }
+
+    /* ================= SECTION HEADINGS ================= */
+    .section-heading-mask { overflow: hidden; margin-bottom: 52px; }
+    .section-heading { font-size: 66px; line-height: 72px; font-weight: 400; letter-spacing: -2px; color: var(--ink-dark); }
+    .section-lead { margin-top: -28px; margin-bottom: 48px; max-width: 760px; font-size: 20px; line-height: 30px; }
+
+    section.band { padding-top: 118px; padding-bottom: 120px; }
+
+    /* ================= STEPS ================= */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .step-card {
+      min-height: 300px;
+      border: 1px solid var(--stroke-grey);
+      border-radius: 22px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-white);
+      transition: border-color 200ms ease;
+    }
+
+    .step-card:hover { border-color: var(--ink-dark); }
+
+    .step-num {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 64px;
+      line-height: 1;
+      letter-spacing: -3px;
+      color: var(--ink-dark);
+      display: inline-flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .step-num .dot { margin-top: 8px; }
+
+    .step-label { margin-top: 26px; font-size: 15px; line-height: 20px; color: var(--stroke-grey); letter-spacing: 1px; }
+    .step-title { margin-top: 6px; font-size: 26px; line-height: 34px; font-weight: 700; }
+    .step-desc { margin-top: 12px; font-size: 17px; line-height: 26px; }
+
+    .step-card--cta {
+      background-color: var(--bg-lime);
+      border-color: var(--bg-lime);
+      justify-content: space-between;
+    }
+
+    .step-card--cta .step-title { font-size: 30px; line-height: 38px; }
+
+    /* ================= PACK CONTENTS ================= */
+    .pack { border-top: 1px solid #e6e6e6; }
+
+    .pack-layout {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+
+    .pack-list { list-style: none; }
+
+    .pack-item {
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 18px;
+      padding: 26px 0;
+      border-bottom: 1px solid #e6e6e6;
+    }
+
+    .pack-item:first-child { border-top: 1px solid #e6e6e6; }
+
+    .pack-icon {
+      width: 56px;
+      height: 56px;
+      border: 1px solid var(--stroke-grey);
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pack-icon svg { width: 26px; height: 26px; }
+    .pack-title { font-size: 22px; line-height: 30px; font-weight: 700; }
+    .pack-desc { margin-top: 6px; font-size: 17px; line-height: 26px; }
+
+    .folder-card {
+      border: 1px solid var(--stroke-grey);
+      border-radius: 22px;
+      overflow: hidden;
+    }
+
+    .folder-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 20px;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      font-size: 15px;
+    }
+
+    .folder-dot { width: 11px; height: 11px; border-radius: 50%; background-color: #444; }
+    .folder-dot:first-child { background-color: var(--main); }
+
+    .folder-body {
+      padding: 24px;
+      font-family: var(--font-mono);
+      font-size: 16px;
+      line-height: 30px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .folder-note { padding: 0 24px 24px; font-size: 16px; line-height: 24px; }
+
+    .pack-download { margin-top: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+
+    /* ================= TOOLS ================= */
+    .tools { background-color: #fafafa; }
+
+    .tools-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+
+    .tool-card {
+      min-width: 0;
+      border: 1px solid var(--stroke-grey);
+      border-radius: 22px;
+      padding: 28px 26px;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-white);
+    }
+
+    .tool-tag {
+      align-self: flex-start;
+      font-size: 14px;
+      padding: 5px 12px;
+      border: 1px solid var(--stroke-grey);
+      border-radius: 20px;
+    }
+
+    .tool-tag--main { border-color: var(--main); }
+    .tool-name { margin-top: 18px; font-size: 30px; line-height: 36px; font-weight: 700; }
+    .tool-desc { margin-top: 10px; font-size: 17px; line-height: 26px; }
+
+    .code-block {
+      margin-top: 20px;
+      background-color: var(--code-bg);
+      color: var(--code-text);
+      border-radius: 14px;
+      padding: 18px 20px;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      line-height: 26px;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    .tool-links { margin-top: auto; padding-top: 22px; display: flex; flex-wrap: wrap; gap: 10px; }
+
+    .tools-note { margin-top: 28px; font-size: 16px; line-height: 25px; max-width: 900px; }
+
+    /* ================= PILLS ================= */
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 16px;
+      line-height: 20px;
+      font-weight: 400;
+      padding: 14px 24px;
+      border-radius: 30px;
+      border: 1px solid var(--stroke-grey);
+      background-color: transparent;
+      cursor: pointer;
+      transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease;
+    }
+
+    .pill-btn svg { width: 16px; height: 16px; transition: transform 200ms ease; }
+    .pill-btn:hover svg, .pill-btn:focus-visible svg { transform: translateX(4px); }
+    .pill-btn--light { color: var(--ink-dark); }
+    .pill-btn--light:hover, .pill-btn--light:focus-visible { background-color: var(--ink-dark); border-color: var(--ink-dark); color: var(--ink-light); }
+    .pill-btn--dark { color: var(--ink-light); }
+    .pill-btn--dark:hover, .pill-btn--dark:focus-visible { background-color: var(--ink-light); border-color: var(--ink-light); color: var(--bg-black); }
+
+    /* ================= CONTACT ================= */
+    .contact { background-color: var(--bg-black); color: var(--ink-light); padding-bottom: 24px; }
+    .contact-headline { font-size: 50px; line-height: 52px; font-weight: 400; letter-spacing: -2px; color: var(--ink-light); }
+    .contact-line-mask { display: block; overflow: hidden; }
+    .contact-actions { margin-top: 35px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+    .contact-para { margin-top: 30px; max-width: 600px; font-size: 20px; line-height: 28px; }
+    .contact-email-wrap { margin-top: 105px; }
+
+    .contact-email {
+      display: inline-block;
+      font-size: clamp(36px, 6.25vw, 90px);
+      line-height: 1.15;
+      letter-spacing: -3px;
+      position: relative;
+    }
+
+    .contact-email::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 2px;
+      background-color: var(--ink-light);
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 220ms ease-out;
+    }
+
+    .contact-email:hover::after, .contact-email:focus-visible::after { transform: scaleX(1); }
+
+    .footer {
+      margin-top: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 14px;
+      line-height: 20px;
+    }
+
+    /* ================= REVEAL ================= */
+    .js-ready .reveal { opacity: 0; transform: translateY(24px); transition: opacity 500ms ease-out, transform 500ms ease-out; }
+    .js-ready .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    .js-ready .reveal-heading { transform: translateY(105%); transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .js-ready .reveal-heading.is-visible { transform: translateY(0); }
+    .js-ready .reveal-contact-line { display: block; transform: translateY(105%); transition: transform 600ms cubic-bezier(0.16, 1, 0.3, 1); }
+    .js-ready .reveal-contact-line.is-visible { transform: translateY(0); }
+
+    @keyframes uncoverWordmark { to { transform: scaleX(1.04) translateY(0); } }
+    @keyframes uncoverWordmarkMobile { to { transform: translateY(0); } }
+    @keyframes uncoverLine { to { transform: translateY(0); } }
+    @keyframes drawRing { to { stroke-dashoffset: 0; } }
+    @keyframes fadeInSimple { to { opacity: 1; } }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 1100px) {
+      .hero-ring-wrap { width: 480px; height: 480px; }
+      .steps-grid { grid-template-columns: repeat(2, 1fr); }
+      .step-card { min-height: 260px; }
+      .pack-layout { grid-template-columns: 1fr; gap: 40px; }
+      .tools-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    @media (max-width: 800px) {
+      .band { padding-left: 22px; padding-right: 22px; }
+      .topbar { padding-top: 20px; font-size: 15px; }
+      .hero { min-height: 640px; padding-bottom: 36px; }
+      .wordmark { font-size: min(60px, calc((100vw - 48px) / 5.6)); letter-spacing: -0.06em; transform: translateY(105%); animation-name: uncoverWordmarkMobile; }
+      .hero-pitch { font-size: min(30px, calc((100vw - 44px) / 11.5)); line-height: 1.25; letter-spacing: -0.6px; }
+      .code-block { white-space: pre-wrap; word-break: break-all; }
+      .hero-sub { font-size: 17px; line-height: 26px; }
+      .hero-ring-wrap { width: 300px; height: 300px; top: 70px; right: -120px; }
+      .download-btn { font-size: 19px; padding: 17px 26px; }
+      .section-heading { font-size: 40px; line-height: 46px; letter-spacing: -1px; }
+      .section-heading-mask { margin-bottom: 32px; }
+      .section-lead { margin-top: -14px; margin-bottom: 28px; font-size: 17px; line-height: 26px; }
+      section.band { padding-top: 80px; padding-bottom: 80px; }
+      .steps-grid { grid-template-columns: 1fr; gap: 16px; }
+      .step-card { min-height: 0; padding: 24px 22px; }
+      .step-num { font-size: 52px; }
+      .step-label { margin-top: 18px; }
+      .pack-item { grid-template-columns: 46px 1fr; gap: 14px; padding: 20px 0; }
+      .pack-icon { width: 46px; height: 46px; }
+      .folder-body { font-size: 13.5px; line-height: 26px; }
+      .code-block { font-size: 13.5px; }
+      .contact-headline { font-size: 36px; line-height: 42px; letter-spacing: -1px; }
+      .contact-para { font-size: 17px; line-height: 25px; }
+      .contact-email-wrap { margin-top: 64px; }
+      .contact-email { font-size: min(36px, calc((100vw - 48px) / 9.6)); letter-spacing: -0.03em; white-space: nowrap; }
+      .footer { margin-top: 96px; flex-direction: column; align-items: flex-start; gap: 12px; }
+    }
+
+    /* ================= REDUCED MOTION ================= */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .wordmark, .pitch-line, .hero-sub, .hero-actions, .hero-ring-circle, .hero-ring-accent { animation: none !important; opacity: 1 !important; }
+      .wordmark { transform: scaleX(1.04) translateY(0) !important; }
+      .pitch-line { transform: translateY(0) !important; }
+      .hero-ring-circle, .hero-ring-accent { stroke-dashoffset: 0 !important; }
+      .js-ready .reveal, .js-ready .reveal-heading, .js-ready .reveal-contact-line { opacity: 1 !important; transform: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================= HERO ================= -->
+  <header class="band hero" id="top">
+    <div class="inner topbar">
+      <a href="/wowscly/" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="19" y1="12" x2="5" y2="12" />
+          <polyline points="11 6 5 12 11 18" />
+        </svg>
+        <span>回 WOWSCLY 首頁</span>
+      </a>
+      <span class="topbar-tag"><span class="dot" aria-hidden="true"></span>免費資源</span>
+    </div>
+
+    <div class="hero-ring-wrap" aria-hidden="true">
+      <svg class="hero-ring-svg" viewBox="0 0 630 630">
+        <circle class="hero-ring-circle" cx="315" cy="315" r="314.5" />
+        <circle class="hero-ring-accent" cx="315" cy="315" r="314.5" />
+      </svg>
+    </div>
+
+    <div class="inner hero-body">
+      <div class="wordmark-mask">
+        <p class="wordmark" aria-hidden="true">WOWSCLY</p>
+      </div>
+      <h1 class="hero-pitch">
+        <span class="pitch-line-mask"><span class="pitch-line line-1">用 Claude Code 剪影片</span></span>
+        <span class="pitch-line-mask"><span class="pitch-line line-2">skill 和設定都在這</span></span>
+      </h1>
+      <p class="hero-sub">謝謝你留言 WOW 👋 影片裡的七個步驟、風格研究 skill 和可以直接複製的指令範本，都打包好了，照著做一次就能跑起來。</p>
+      <div class="hero-actions">
+        <a href="/wowscly/claude-code-edit/WOWSCLY-ClaudeCode剪影片.zip" class="download-btn" download>
+          <span>下載 skill 和設定</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="4" x2="12" y2="17" />
+            <polyline points="6 11 12 17 18 11" />
+            <line x1="5" y1="21" x2="19" y2="21" />
+          </svg>
+        </a>
+        <span class="free-note"><span class="dot" aria-hidden="true"></span>完全免費，zip 大約 12 KB</span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= SEVEN STEPS ================= -->
+    <section class="band steps" id="steps" aria-labelledby="steps-heading">
+      <div class="inner">
+        <div class="section-heading-mask">
+          <h2 class="section-heading reveal-heading" id="steps-heading">影片裡的七個步驟</h2>
+        </div>
+        <p class="section-lead reveal">不用先會寫程式，大部分事情都是用中文跟它講。包裡的 README 也是照這個順序寫的。</p>
+
+        <div class="steps-grid">
+          <article class="step-card reveal">
+            <span class="step-num">01<span class="dot" aria-hidden="true"></span></span>
+            <p class="step-label">第一步</p>
+            <h3 class="step-title">打開 Claude Code</h3>
+            <p class="step-desc">開一個影片專案資料夾，在裡面打開 Claude Code，把包裡的範例設定放進去。</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">02<span class="dot" aria-hidden="true"></span></span>
+            <p class="step-label">第二步</p>
+            <h3 class="step-title">給它參考影片</h3>
+            <p class="step-desc">貼上幾支你喜歡的影片連結，或在「參考風格」資料夾放 3 到 5 支，讓它研究剪法並記住你的風格。這件事只要做一次。</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">03<span class="dot" aria-hidden="true"></span></span>
+            <p class="step-label">第三步</p>
+            <h3 class="step-title">加上剪輯用的 skill</h3>
+            <p class="step-desc">有剪輯用的 skill 就加進去，WOWSCLY 比較常用的是 Mografy，從官方安裝就好。</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">04<span class="dot" aria-hidden="true"></span></span>
+            <p class="step-label">第四步</p>
+            <h3 class="step-title">準備素材</h3>
+            <p class="step-desc">拍好你的影片，再加上想用的圖片，盡可能是真實畫面。想讓 AI 幫你做，可以接 Higgsfield。</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">05<span class="dot" aria-hidden="true"></span></span>
+            <p class="step-label">第五步</p>
+            <h3 class="step-title">全部丟給 Claude Code</h3>
+            <p class="step-desc">參考影片、素材和風格規則放在同一個專案，你要用 Codex 也可以。</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">06<span class="dot" aria-hidden="true"></span></span>
+            <p class="step-label">第六步</p>
+            <h3 class="step-title">送出指令</h3>
+            <p class="step-desc">貼上剪輯 brief，例如「用我的剪輯 skill，把素材剪成一支 60 秒直式短影音，照我的風格規則，加上字幕和音效」。</p>
+          </article>
+          <article class="step-card reveal">
+            <span class="step-num">07<span class="dot" aria-hidden="true"></span></span>
+            <p class="step-label">第七步</p>
+            <h3 class="step-title">等它跑完</h3>
+            <p class="step-desc">通常十五到三十分鐘，看你用哪個模型。想修改？直接跟它講就好。</p>
+          </article>
+          <article class="step-card step-card--cta reveal">
+            <p class="step-title">留言 WOW<br />拿到的就是這包</p>
+            <div>
+              <a href="/wowscly/claude-code-edit/WOWSCLY-ClaudeCode剪影片.zip" class="pill-btn pill-btn--light" download>
+                <span>下載 zip</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="4" x2="12" y2="17" />
+                  <polyline points="6 11 12 17 18 11" />
+                  <line x1="5" y1="21" x2="19" y2="21" />
+                </svg>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PACK CONTENTS ================= -->
+    <section class="band pack" id="pack" aria-labelledby="pack-heading">
+      <div class="inner">
+        <div class="section-heading-mask">
+          <h2 class="section-heading reveal-heading" id="pack-heading">這包裡面有什麼</h2>
+        </div>
+
+        <div class="pack-layout">
+          <ul class="pack-list">
+            <li class="pack-item reveal">
+              <span class="pack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h11l5 5v11H4z" /><polyline points="15 4 15 9 20 9" /><line x1="8" y1="13" x2="16" y2="13" /><line x1="8" y1="17" x2="14" y2="17" /></svg>
+              </span>
+              <div>
+                <h3 class="pack-title">README 使用說明</h3>
+                <p class="pack-desc">照影片的七個步驟寫，從安裝、資料夾結構到怎麼下指令，一步一步帶你做。</p>
+              </div>
+            </li>
+            <li class="pack-item reveal">
+              <span class="pack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7" /><line x1="16" y1="16" x2="21" y2="21" /></svg>
+              </span>
+              <div>
+                <h3 class="pack-title">風格研究 skill</h3>
+                <p class="pack-desc">WOWSCLY 自己寫的 skill，讓 Claude Code 看參考影片，整理出一份可以重複使用的風格規則。</p>
+              </div>
+            </li>
+            <li class="pack-item reveal">
+              <span class="pack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2" /><polyline points="7 10 10 12.5 7 15" /><line x1="12" y1="15" x2="17" y2="15" /></svg>
+              </span>
+              <div>
+                <h3 class="pack-title">兩份指令範本</h3>
+                <p class="pack-desc">一份做風格研究，一份做剪輯。把【】裡的內容換成你的，直接貼給 Claude Code 或 Codex。</p>
+              </div>
+            </li>
+            <li class="pack-item reveal">
+              <span class="pack-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="7" x2="20" y2="7" /><circle cx="9" cy="7" r="2" /><line x1="4" y1="17" x2="20" y2="17" /><circle cx="15" cy="17" r="2" /></svg>
+              </span>
+              <div>
+                <h3 class="pack-title">範例設定</h3>
+                <p class="pack-desc">專案用的 CLAUDE.md 和 AGENTS.md 範例，加上建議的資料夾結構，讓它每次都記得你的規則。</p>
+              </div>
+            </li>
+          </ul>
+
+          <div class="reveal">
+            <div class="folder-card">
+              <div class="folder-head" aria-hidden="true">
+                <span class="folder-dot"></span><span class="folder-dot"></span><span class="folder-dot"></span>
+                <span style="margin-left:8px">WOWSCLY-ClaudeCode剪影片.zip</span>
+              </div>
+              <div class="folder-body" aria-label="壓縮檔內容">WOWSCLY-ClaudeCode剪影片/
+├── README.md
+├── skills/
+│   ├── wowscly-style-study/
+│   └── 剪輯用-skill-說明/
+├── briefs/
+│   ├── 風格研究_brief.md
+│   └── 剪輯_brief.md
+└── settings/
+    ├── CLAUDE.md
+    ├── AGENTS.md
+    └── 資料夾結構.md</div>
+              <p class="folder-note">剪輯用的 skill（像 Mografy）是別人做的，所以包裡只附官方安裝方式，不附檔案。</p>
+            </div>
+            <div class="pack-download">
+              <a href="/wowscly/claude-code-edit/WOWSCLY-ClaudeCode剪影片.zip" class="pill-btn pill-btn--light" download>
+                <span>免費下載整包</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="4" x2="12" y2="17" />
+                  <polyline points="6 11 12 17 18 11" />
+                  <line x1="5" y1="21" x2="19" y2="21" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLS ================= -->
+    <section class="band tools" id="tools" aria-labelledby="tools-heading">
+      <div class="inner">
+        <div class="section-heading-mask">
+          <h2 class="section-heading reveal-heading" id="tools-heading">剪輯用的 skill 從官方裝</h2>
+        </div>
+        <p class="section-lead reveal">這些 skill 都是各自的作者做的，從官方安裝拿到的會是最新版，授權也清楚。</p>
+
+        <div class="tools-grid">
+          <article class="tool-card reveal">
+            <span class="tool-tag tool-tag--main">WOWSCLY 比較常用</span>
+            <h3 class="tool-name">Mografy</h3>
+            <p class="tool-desc">用程式碼畫動畫，適合動態字卡、教學動畫和直式短影音，有本機播放器可以預覽和輸出。需要 Node.js 22.12 以上，MIT 授權。</p>
+            <pre class="code-block"><code>npx mografy@latest init
+cd mografy
+npx skills add mografy/mografy
+npx mografy dev</code></pre>
+            <div class="tool-links">
+              <a href="https://github.com/mografy/mografy" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--light">
+                <span>Mografy 官方 GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="tool-card reveal">
+            <span class="tool-tag">可以搭配</span>
+            <h3 class="tool-name">Remotion</h3>
+            <p class="tool-desc">用 React 寫影片，字幕、轉場和音效都有官方整理好的規則可以參考。</p>
+            <pre class="code-block"><code>npx skills add remotion-dev/skills</code></pre>
+            <div class="tool-links">
+              <a href="https://github.com/remotion-dev/skills" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--light">
+                <span>Remotion 官方 GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="tool-card reveal">
+            <span class="tool-tag">第四步用</span>
+            <h3 class="tool-name">Higgsfield</h3>
+            <p class="tool-desc">想讓 AI 生成圖片、圖表或影片素材時可以接它。需要它自己的帳號，可能會用到點數。</p>
+            <pre class="code-block"><code>npx skills add higgsfield-ai/skills
+higgsfield auth login</code></pre>
+            <div class="tool-links">
+              <a href="https://github.com/higgsfield-ai/skills" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--light">
+                <span>Higgsfield 官方 GitHub</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <p class="tools-note">裝好後打開 Claude Code 或 Codex，問它「你現在有哪些剪輯用的 skill？」，有列出 mografy 就代表裝好了。</p>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section class="band contact" id="contact" aria-labelledby="contact-heading">
+      <div class="inner">
+        <h2 class="contact-headline" id="contact-heading">
+          <span class="contact-line-mask"><span class="reveal-contact-line" data-delay="0">有問題或想看更多</span></span>
+          <span class="contact-line-mask"><span class="reveal-contact-line" data-delay="120">歡迎回來找 WOWSCLY</span></span>
+        </h2>
+
+        <div class="contact-actions">
+          <a href="mailto:wowscly@gmail.com" class="pill-btn pill-btn--dark">
+            <span>聯絡我</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+          </a>
+          <a href="https://www.instagram.com/wowscly/" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--dark">
+            <span>IG</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+          </a>
+          <a href="https://www.threads.com/@wowscly" target="_blank" rel="noopener noreferrer" class="pill-btn pill-btn--dark">
+            <span>Threads</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+          </a>
+          <a href="/wowscly/" class="pill-btn pill-btn--dark">
+            <span>回 WOWSCLY 首頁</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12" /><polyline points="13 6 19 12 13 18" /></svg>
+          </a>
+        </div>
+
+        <p class="contact-para">持續在 Threads 和 IG 分享實戰工具與剪輯做法。</p>
+
+        <div class="contact-email-wrap">
+          <a href="mailto:wowscly@gmail.com" class="contact-email">wowscly@gmail.com</a>
+        </div>
+
+        <footer class="footer">
+          <span>WOWSCLY © 2026</span>
+          <span>台灣台中</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (prefersReduced) return;
+        document.documentElement.classList.add('js-ready');
+        if ('IntersectionObserver' in window) {
+          var obs = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (!entry.isIntersecting) return;
+              var el = entry.target;
+              if (el.classList.contains('steps-grid') || el.classList.contains('pack-list') || el.classList.contains('tools-grid') || el.classList.contains('pack-layout')) {
+                el.querySelectorAll('.reveal').forEach(function (c, i) {
+                  c.style.transitionDelay = (i * 70) + 'ms';
+                  c.classList.add('is-visible');
+                });
+                obs.unobserve(el);
+                return;
+              }
+              if (el.classList.contains('contact-headline')) {
+                el.querySelectorAll('.reveal-contact-line').forEach(function (line) {
+                  line.style.transitionDelay = (line.getAttribute('data-delay') || '0') + 'ms';
+                  line.classList.add('is-visible');
+                });
+                obs.unobserve(el);
+                return;
+              }
+              el.classList.add('is-visible');
+              obs.unobserve(el);
+            });
+          }, { threshold: 0.12 });
+          document.querySelectorAll('.reveal-heading, .steps-grid, .pack-layout, .tools-grid, .contact-headline').forEach(function (el) { obs.observe(el); });
+        } else {
+          document.documentElement.classList.remove('js-ready');
+        }
+      } catch (e) {
+        document.documentElement.classList.remove('js-ready');
+      }
+    })();
+  </script>
+</body>
+</html>
