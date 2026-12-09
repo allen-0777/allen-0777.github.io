@@ -20,3 +20,5 @@ h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}h1{font-size:clamp(2.45rem,6.7vw,
 @media(max-width:760px){.wrap{width:calc(100% - 2rem)}.lead{padding:2.5rem 0}.lead-grid,.story{grid-template-columns:minmax(0,1fr);gap:0}.hero-board{margin:1.1rem .5rem .5rem 0}.diagram{border-left:0;border-top:1px solid var(--line)}.archive-grid{grid-template-columns:1fr}.story-text{padding:1.15rem}.cta{padding:1.2rem}}
 @media(max-width:370px){.site-head .wrap{gap:.35rem}.site-head nav{gap:.22rem}.site-head nav a{font-size:.82rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.sample{display:grid;gap:.33rem;background:#f1f5e8;border:1px solid var(--line);border-radius:.5rem;padding:.65rem;font-size:.9rem}.sample .label{justify-self:start}
