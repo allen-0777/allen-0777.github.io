@@ -840,6 +840,17 @@
         transform: none;
       }
     }
+
+    /* Editorial entry points; leave the original homepage bands intact. */
+    .journal-band{background:#f8f8f2;color:#171914;padding-top:clamp(34px,6vw,76px);padding-bottom:clamp(34px,6vw,76px)}
+    .journal-kicker{font-size:.8rem;font-weight:700;letter-spacing:.11em;color:#4b5741;margin-bottom:.45rem}
+    .journal-band h2{font-size:clamp(25px,4vw,46px);line-height:1.15;margin-bottom:1rem}
+    .journal-links{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+    .journal-links a{border:1px solid #b9c1ac;background:white;border-radius:12px;padding:1rem 1.1rem;display:grid;gap:.35rem;min-height:100%}
+    .journal-links a:hover,.journal-links a:focus-visible{background:#d9ff39;outline:2px solid #456426;outline-offset:2px}
+    .journal-links strong{font-size:1.1rem}
+    .journal-links span{font-size:.91rem;color:#30392b;line-height:1.55}
+    @media(max-width:620px){.journal-links{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
 <body>
@@ -877,6 +888,17 @@
   </header>
 
   <main>
+    <section class="band journal-band" id="field-notes" aria-labelledby="journal-heading">
+      <div class="inner">
+        <p class="journal-kicker">WOWSCLY / 實戰筆記</p>
+        <h2 id="journal-heading">選一個你想解的問題</h2>
+        <ul class="journal-links">
+          <li><a href="./enterprise-ai/"><strong>企業 AI 實戰 ↗</strong><span>從每天重做的 Excel 到能驗收的試點：十個故事、十張流程圖。</span></a></li>
+          <li><a href="./threads-notes/"><strong>我的 Threads 筆記 ↗</strong><span>依問題整理我發過的工具實測與創作筆記，附原文。</span></a></li>
+        </ul>
+      </div>
+    </section>
+
     <!-- ================= FEATURED PROJECTS BAND ================= -->
     <section class="band projects" id="projects" aria-labelledby="projects-heading">
       <div class="inner">
