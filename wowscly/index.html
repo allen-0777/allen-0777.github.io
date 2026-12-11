@@ -851,6 +851,15 @@
     .journal-links strong{font-size:1.1rem}
     .journal-links span{font-size:.91rem;color:#30392b;line-height:1.55}
     @media(max-width:620px){.journal-links{grid-template-columns:minmax(0,1fr)}}
+
+    /* ================= CONTENT FACTORY PRODUCT ================= */
+    .product-band{background:var(--bg-black);color:var(--ink-light);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+    .product-kicker{font-size:.8rem;font-weight:700;letter-spacing:.11em;color:#d9ff39;margin-bottom:.6rem}
+    .product-band h2{font-size:clamp(32px,5vw,64px);line-height:1.1;letter-spacing:-1.5px;margin-bottom:14px}
+    .product-price{font-size:clamp(18px,2.4vw,24px);line-height:1.4;color:#d9ff39;margin-bottom:12px}
+    .product-price .strike-price{color:#ff6b61;text-decoration:line-through;text-decoration-color:#ff6b61;text-decoration-thickness:2px;text-underline-offset:2px}
+    .product-desc{max-width:640px;font-size:18px;line-height:1.6;color:var(--ink-light);margin-bottom:28px}
+    .product-band .pill-btn--dark{border-color:var(--ink-light)}
   </style>
 </head>
 <body>
@@ -888,6 +897,23 @@
   </header>
 
   <main>
+
+    <!-- ================= CONTENT FACTORY PRODUCT ================= -->
+    <section class="band product-band" id="content-factory" aria-labelledby="product-heading">
+      <div class="inner">
+        <p class="product-kicker">數位產品 · 一次買斷</p>
+        <h2 id="product-heading">AI自動化內容工廠</h2>
+        <p class="product-price">早鳥 NT$999｜正式 <s class="strike-price">NT$2,990</s></p>
+        <p class="product-desc">把選題、撰稿、製卡、待發、已發佈收成一套可重複跑的內容生產線。</p>
+        <a href="https://muse.ai/s/nei-rong-gong-chang-zheng-shi-f8fa63c5-xuq7a0d5xzxqyu/KmnlgcNkJuGHB5aK1qTNkLW1AdxA_oEFCkGycAtBdXE" target="_blank" rel="noopener" class="pill-btn pill-btn--dark">
+          <span>看產品頁</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12" />
+            <polyline points="13 6 19 12 13 18" />
+          </svg>
+        </a>
+      </div>
+    </section>
     <section class="band journal-band" id="field-notes" aria-labelledby="journal-heading">
       <div class="inner">
         <p class="journal-kicker">WOWSCLY / 實戰筆記</p>
