@@ -861,6 +861,18 @@
     .product-desc{max-width:640px;font-size:18px;line-height:1.6;color:var(--ink-light);margin-bottom:28px}
     .product-proof{max-width:640px;font-size:18px;line-height:1.6;color:var(--ink-light);margin-bottom:28px}
     .product-proof b{color:#d9ff39}
+    .guide-band{background:var(--bg-white);color:var(--ink-dark);padding-top:clamp(48px,7vw,96px);padding-bottom:clamp(48px,7vw,96px)}
+    .guide-kicker{font-size:.8rem;font-weight:700;letter-spacing:.11em;color:#5a5a5a;margin-bottom:.6rem}
+    .guide-band h2{font-size:clamp(32px,5vw,64px);line-height:1.1;letter-spacing:-1.5px;margin-bottom:14px}
+    .guide-intro{max-width:640px;font-size:18px;line-height:1.6;color:#333;margin-bottom:28px}
+    .guide-groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+    .guide-group{border:1px solid #ddd;border-radius:16px;padding:20px}
+    .guide-group h3{font-size:20px;margin-bottom:10px}
+    .guide-group ul{list-style:none}
+    .guide-group li{font-size:16px;line-height:1.6;color:#333;padding:6px 0;border-top:1px solid #eee}
+    .guide-group li:first-child{border-top:none}
+    .guide-source{margin-top:28px;font-size:15px;color:#5a5a5a}
+    .guide-source a{text-decoration:underline}
     .product-band .pill-btn--dark{border-color:var(--ink-light)}
   </style>
 </head>
@@ -926,6 +938,74 @@
           <li><a href="./threads-notes/"><strong>我的 Threads 筆記 ↗</strong><span>依問題整理我發過的工具實測與創作筆記，附原文。</span></a></li>
           <li><a href="https://portaly.cc/wowscly" target="_blank" rel="noopener"><strong>Portaly 商店 ↗</strong><span>數位產品都在這裡：用 AI 剪輯短影音手記 NT$999，一次買斷。</span></a></li>
         </ul>
+      </div>
+    </section>
+
+    <!-- ================= MUSE GUIDE ================= -->
+    <section class="band guide-band" id="muse-guide" aria-labelledby="guide-heading">
+      <div class="inner">
+        <p class="guide-kicker">WOWSCLY / MUSE 使用指南</p>
+        <h2 id="guide-heading">Muse 到底能幫你做什麼</h2>
+        <p class="guide-intro">不用先學指令，先看別人怎麼用。以下案例整理自 MadebyPan 的 Muse 使用案例大全，照情境分好類，點進去看原文。</p>
+        <div class="guide-groups">
+          <div class="guide-group">
+            <h3>工作與信箱</h3>
+            <ul>
+              <li>12,509 封未讀信，按自己的邏輯自動分類</li>
+              <li>Gmail 109,000 封，一次歸檔 66,000 封舊促銷信</li>
+              <li>回信＋排行程一次完成，還抓出時間衝突</li>
+            </ul>
+          </div>
+          <div class="guide-group">
+            <h3>創意與動手做</h3>
+            <ul>
+              <li>10 分鐘蓋一間糖果電商網站，含購物車、結帳流程</li>
+              <li>貼上喜歡的網站，複刻成自己的版本</li>
+              <li>爸爸一句話做出喝奶＋換尿布紀錄小工具</li>
+            </ul>
+          </div>
+          <div class="guide-group">
+            <h3>美食與訂位</h3>
+            <ul>
+              <li>開放首日搶到大巨蛋餐廳過年訂位</li>
+              <li>Muse 自己開瀏覽器訂位，當天就吃到</li>
+              <li>一句話叫達美樂外送，買一送一當天自取</li>
+            </ul>
+          </div>
+          <div class="guide-group">
+            <h3>生活</h3>
+            <ul>
+              <li>行程、信件、待辦全交給 Muse</li>
+              <li>叫車、晨喚、練英文、算帳、提醒看老師訊息</li>
+              <li>電影票開賣提醒＋自動選位</li>
+            </ul>
+          </div>
+          <div class="guide-group">
+            <h3>旅遊</h3>
+            <ul>
+              <li>10 分鐘做出長榮＋Agoda＋KKday 價差表</li>
+              <li>49 支清邁旅遊收藏影片，變成 17 個釘選的地圖行程</li>
+              <li>IG／Threads 收藏變成台北美食地圖＋行事曆</li>
+            </ul>
+          </div>
+          <div class="guide-group">
+            <h3>小商家</h3>
+            <ul>
+              <li>把 Muse 當社群總監，排 16 天內容行事曆</li>
+              <li>寫文案排程發文＋自動回覆私訊導購</li>
+              <li>蝦皮訂單、廣告、發票、退貨不再手動看</li>
+            </ul>
+          </div>
+          <div class="guide-group">
+            <h3>自媒體與開發者</h3>
+            <ul>
+              <li>兩個 Muse Space 管部落格選題＋社群數據，每天自動跑</li>
+              <li>七個現成 Prompt：食譜 Reels 變採買清單、跨電商比價</li>
+              <li>查法院卷宗、稽核 9 張電信帳單追回折扣</li>
+            </ul>
+          </div>
+        </div>
+        <p class="guide-source">案例來源：<a href="https://madebypan.com/muse-use-cases/" target="_blank" rel="noopener">MadebyPan — Muse 使用案例大全</a>，共 42 則案例，原文多在 Threads。</p>
       </div>
     </section>
 
